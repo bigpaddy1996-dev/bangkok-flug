@@ -1,0 +1,9 @@
+{
+  "name": "Bangkok-Flug",
+  "short_name": "BKK-Flug",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#0b3c49",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

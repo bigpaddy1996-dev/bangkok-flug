@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bangkok-Flug</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3c49">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#17262b;--mute:#5d6b70;--line:#d9d2c2;--sea:#0b3c49;--good:#1b6e4a;--warn:#9a5b00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a1e;--card:#15262c;--ink:#ece8dc;--mute:#9aaab0;--line:#2a3d44;--sea:#7cc4d4;--good:#6fd1a0;--warn:#e8b45c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1{font-size:1rem;font-weight:600;color:var(--mute);margin:0 0 .25rem}
+.price{font:600 3.4rem/1.05 Georgia,"Times New Roman",serif;color:var(--sea);margin:.2rem 0}
+.sub{color:var(--mute);margin:0 0 1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:0 0 .9rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0}
+.row+.row{border-top:1px dashed var(--line)}
+.row b{font-weight:600}
+.tag{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.85rem;border:1px solid currentColor}
+.good{color:var(--good)}.warn{color:var(--warn)}
+small,.mute{color:var(--mute)}
+a{color:var(--sea)}
+h2{font-size:1rem;margin:1.4rem 0 .5rem}
+svg.spark{width:100%;height:90px}
+</style>
+</head>
+<body><main id="app"><p class="mute">Lade …</p></main>
+<script>
+const $=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>n==null?'–':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const when=s=>new Date(s.replace(' ','T')).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dur=m=>m?`${Math.floor(m/60)} h ${m%60} min`:'';
+const legHtml=(t,l)=>`<div class="row"><span>${t}</span><b>${esc(l.flight)} · ${when(l.dep)} → ${when(l.arr).slice(-5)}</b></div>`;
+
+function spark(h){
+  const pts=h.filter(x=>(x.total??x.price)!=null);
+  if(pts.length<2)return '<p class="mute">Der Preisverlauf erscheint ab dem zweiten Tag.</p>';
+  const v=pts.map(x=>x.total??x.price),min=Math.min(...v),max=Math.max(...v),span=max-min||1;
+  const xy=v.map((y,i)=>[10+i*(300/(v.length-1)),80-((y-min)/span)*70]);
+  return `<svg class="spark" viewBox="0 0 320 90" role="img" aria-label="Preisverlauf"><polyline fill="none" stroke="var(--sea)" stroke-width="2.5" points="${xy.map(p=>p.join(',')).join(' ')}"/></svg>
+  <small>Tiefster Preis: ${eur(min)} · Höchster: ${eur(max)} · ${pts.length} Tage</small>`;
+}
+
+async function load(){
+  const [d,h]=await Promise.all([
+    fetch('data.json?'+Date.now()).then(r=>r.json()),
+    fetch('history.json?'+Date.now()).then(r=>r.json()).catch(()=>[])
+  ]);
+  if(d.status!=='ok'||!d.best){
+    $.innerHTML=`<h1>Frankfurt – Bangkok · Condor</h1><div class="card"><b>${esc(d.status==='ok'?'keine Treffer':d.status)}</b><p class="mute">Heute wurde kein passender Direktflug gefunden. Beim ersten Start: Workflow in GitHub einmal manuell ausführen.</p></div>`;return;
+  }
+  const b=d.best,shown=b.bag_known?b.total_with_bags:b.price;
+  const bag=b.bag_known
+    ?`<span class="tag good">Aufgabegepäck eingerechnet</span>`
+    :`<span class="tag warn">Gepäckpreis unbekannt – bitte prüfen</span>`;
+  const up=new Date(d.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
+  $.innerHTML=`
+  <h1>Frankfurt – Bangkok · Condor · Direkt</h1>
+  <div class="price">${eur(shown)}</div>
+  <p class="sub">für ${d.persons} Personen, hin und zurück · ${bag}<br>Stand ${esc(up)}</p>
+  <div class="card">
+    ${legHtml('Hin',b.outbound)}${legHtml('Zurück',b.return)}
+    <div class="row"><span>Flugpreis</span><b>${eur(b.price)}</b></div>
+    <div class="row"><span>Buchbar bei</span><b>${esc(b.book_with||'–')}</b></div>
+  </div>
+  <div class="card"><b>Gepäck laut Anbieter</b><br>${b.baggage_lines.length?b.baggage_lines.map(esc).join('<br>'):'<span class="mute">keine Angaben</span>'}
+    ${b.bag_known?`<p class="mute">Rechnung: ${eur(b.fee_per_person)} × ${d.persons} Personen × 2 Strecken = ${eur(b.total_with_bags-b.price)} Aufpreis. Bitte vor der Buchung beim Anbieter gegenprüfen.</p>`:''}
+  </div>
+  <h2>Preisverlauf</h2><div class="card">${spark(h)}</div>
+  ${d.others?.length?`<h2>Weitere Angebote</h2><div class="card">${d.others.map(o=>`<div class="row"><span>${esc(o.book_with||'–')}</span><b>${eur(o.bag_known?o.total_with_bags:o.price)}</b></div>`).join('')}</div>`:''}
+  ${d.google_flights_url?`<p><a href="${esc(d.google_flights_url)}" rel="noopener">Suche bei Google Flights öffnen</a></p>`:''}`;
+}
+load().catch(e=>{$.innerHTML='<div class="card"><b>Daten konnten nicht geladen werden.</b><p class="mute">'+esc(e.message)+'</p></div>'});
+</script>
+</body></html>
