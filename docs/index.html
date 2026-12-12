@@ -200,9 +200,9 @@ async function load(){
   ${d.others?.length?`<section class="card"><h2>Weitere Angebote</h2>
     ${d.others.map(x=>`<div class="kv"><span>${esc(x.book_with||'–')}</span><b>${eur((x.bag_known?x.total_with_bags:x.price)/n)} pro Person</b></div>`).join('')}</section>`:''}
 
-  ${d.google_flights_url?`<a class="btn" href="${esc(d.google_flights_url)}" rel="noopener">Suche bei Google Flights öffnen</a>`:''}
-  <p class="foot">Zuletzt geprüft am ${esc(up)}</p>`;
-}
+ <a class="btn" href="https://www.skyscanner.de/transport/fluge/fra/bkk/270821/270905/?adultsv2=4&cabinclass=economy&rtn=1&preferdirects=true" rel="noopener">Gleiche Suche bei Skyscanner öffnen</a>
+${d.google_flights_url?`<a class="btn" style="margin-top:.6rem" href="${esc(d.google_flights_url)}" rel="noopener">Suche bei Google Flights öffnen</a>`:''}
+
 load().catch(e=>{$.innerHTML='<div class="card"><b>Daten konnten nicht geladen werden.</b><p class="mute">'+esc(e.message)+'</p></div>'});
 </script>
 </body></html>
