@@ -8,26 +8,82 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bangkok-Flug">
 <style>
-:root{--bg:#f3efe6;--card:#fffdf8;--ink:#17262b;--mute:#5d6b70;--line:#d9d2c2;--sea:#0b3c49;--good:#1b6e4a;--warn:#9a5b00;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1a1e;--card:#15262c;--ink:#ece8dc;--mute:#9aaab0;--line:#2a3d44;--sea:#7cc4d4;--good:#6fd1a0;--warn:#e8b45c;color-scheme:dark}}
+:root{
+  --bg:#efe9dc;--card:#fffcf5;--ink:#152a30;--mute:#62747a;--line:#ddd5c3;
+  --sea:#0b3c49;--sea-ink:#f6f1e4;--gold:#d98e04;--good:#1b6e4a;--bad:#b4432b;--soft:#f4eee0;
+  color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1519;--card:#13242a;--ink:#ece7da;--mute:#96a8ae;--line:#274047;
+  --sea:#0e4a5a;--sea-ink:#f6f1e4;--gold:#f0b13a;--good:#6fd1a0;--bad:#f08a72;--soft:#0f1e23;
+  color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-h1{font-size:1rem;font-weight:600;color:var(--mute);margin:0 0 .25rem}
-.price{font:600 3.4rem/1.05 Georgia,"Times New Roman",serif;color:var(--sea);margin:.2rem 0}
-.price small{font:400 1.1rem system-ui,sans-serif;color:var(--mute)}
-.sub{color:var(--mute);margin:0 0 1.25rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:0 0 .9rem}
-.row{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0}
-.row+.row{border-top:1px dashed var(--line)}
-.row b{font-weight:600}
-.tag{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.85rem;border:1px solid currentColor}
-.good{color:var(--good)}.warn{color:var(--warn)}
-small,.mute{color:var(--mute)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-text-size-adjust:100%}
+main{max-width:34rem;margin:0 auto;padding:1rem 1rem 3rem}
+.serif{font-family:"Iowan Old Style",Palatino,Georgia,serif}
+.mute{color:var(--mute)}
 a{color:var(--sea)}
-h2{font-size:1rem;margin:1.4rem 0 .5rem}
-svg.spark{width:100%;height:90px}
+@media (prefers-color-scheme:dark){a{color:var(--gold)}}
+
+/* Kopfzeile */
+.top{display:flex;justify-content:space-between;align-items:baseline;margin:.3rem .2rem 1rem}
+.top b{font-size:1.05rem}
+.count{font-size:.9rem;color:var(--mute)}
+.count strong{color:var(--gold);font-weight:700}
+
+/* Boarding-Pass */
+.pass{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:1rem;
+  box-shadow:0 10px 28px -16px rgba(11,60,73,.45)}
+.head{background:var(--sea);color:var(--sea-ink);padding:.7rem 1.1rem;display:flex;justify-content:space-between;font-size:.9rem}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;padding:1.2rem 1.1rem .4rem}
+.code{font:700 2.7rem/1 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:.02em}
+.city{font-size:.85rem;color:var(--mute)}
+.mid{text-align:center;color:var(--mute);font-size:.8rem}
+.line{position:relative;height:2px;margin:.35rem .2rem;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
+.line svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;background:var(--card);padding:0 3px;fill:var(--gold)}
+.times{display:flex;justify-content:space-between;padding:0 1.1rem 1.1rem;font-size:.92rem}
+.times b{display:block;font-size:1.25rem}
+.times div:last-child{text-align:right}
+.tear{position:relative;border-top:2px dashed var(--line)}
+.tear::before,.tear::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tear::before{left:-12px}.tear::after{right:-12px}
+.stub{padding:1.1rem 1.1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:flex-end;flex-wrap:wrap}
+.pp{font:700 3rem/1 "Iowan Old Style",Palatino,Georgia,serif;color:var(--sea)}
+@media (prefers-color-scheme:dark){.pp{color:var(--gold)}}
+.pp-l{font-size:.85rem;color:var(--mute);margin-top:.25rem}
+.tot{text-align:right}
+.tot b{font-size:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1.1rem 1.1rem}
+.chip{font-size:.82rem;border:1px solid currentColor;border-radius:99px;padding:.12rem .65rem}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--gold)}
+
+/* Karten */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin-bottom:1rem}
+h2{font-size:1.05rem;margin:0 0 .7rem}
+.seg{display:grid;grid-template-columns:5.2rem 1fr;gap:.2rem .8rem;padding:.7rem 0}
+.seg+.seg{border-top:1px dashed var(--line)}
+.seg .k{font-weight:600}
+.seg .k small{display:block;font-weight:400;color:var(--mute)}
+.seg .v b{font-size:1.1rem}
+.seg .v small{display:block;color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0}
+.kv+.kv{border-top:1px dashed var(--line)}
+.kv b{text-align:right}
+.bag{background:var(--soft);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;margin-top:.4rem}
+.bag p{margin:.15rem 0}
+svg.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font-size:10px;font-family:system-ui,sans-serif}
+.legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute);margin-top:.4rem}
+.btn{display:block;text-align:center;padding:.8rem 1rem;border-radius:12px;background:var(--sea);color:var(--sea-ink);
+  text-decoration:none;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:var(--sea-ink)}}
+.foot{text-align:center;font-size:.82rem;color:var(--mute);margin-top:1rem}
+.empty{text-align:center;padding:2rem 1rem}
+.empty .code{color:var(--sea)}
+@media (prefers-reduced-motion:no-preference){.pass{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
 </style>
 </head>
 <body><main id="app"><p class="mute">Lade …</p></main>
@@ -35,16 +91,34 @@ svg.spark{width:100%;height:90px}
 const $=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const eur=n=>n==null?'–':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
-const when=s=>new Date(s.replace(' ','T')).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const legHtml=(t,l)=>`<div class="row"><span>${t}</span><b>${esc(l.flight)} · ${when(l.dep)} → ${when(l.arr).slice(-5)}</b></div>`;
+const P=s=>{const[m,t]=s.split(' ');const[y,mo,d]=m.split('-').map(Number);return{t:t.slice(0,5),date:new Date(y,mo-1,d)}};
+const dayFmt=p=>p.date.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const shortDay=p=>p.date.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+const dur=m=>m?`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} min`:'';
+const plus=(a,b)=>{const n=Math.round((b.date-a.date)/864e5);return n>0?`<sup>+${n}</sup>`:''};
+const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
 
-function spark(h,n){
-  const pts=h.filter(x=>(x.total??x.price)!=null);
-  if(pts.length<2)return '<p class="mute">Der Preisverlauf erscheint ab dem zweiten Tag.</p>';
-  const v=pts.map(x=>(x.total??x.price)/n),min=Math.min(...v),max=Math.max(...v),span=max-min||1;
-  const xy=v.map((y,i)=>[10+i*(300/(v.length-1)),80-((y-min)/span)*70]);
-  return `<svg class="spark" viewBox="0 0 320 90" role="img" aria-label="Preisverlauf pro Person"><polyline fill="none" stroke="var(--sea)" stroke-width="2.5" points="${xy.map(p=>p.join(',')).join(' ')}"/></svg>
-  <small>Pro Person · Tiefster Preis: ${eur(min)} · Höchster: ${eur(max)} · ${pts.length} Tage</small>`;
+function chart(h,n,cur){
+  const pts=h.map(x=>({d:x.date,v:(x.total??x.price)/n})).filter(x=>x.v>0);
+  if(pts.length<2)return '<p class="mute" style="margin:.2rem 0">Der Preisverlauf erscheint ab dem zweiten Tag. Bis dahin steht hier noch nichts.</p>';
+  const v=pts.map(p=>p.v),min=Math.min(...v),max=Math.max(...v),span=max-min||1;
+  const W=320,H=130,l=8,r=8,t=14,b=24,iw=W-l-r,ih=H-t-b;
+  const xy=pts.map((p,i)=>[l+i*(iw/(pts.length-1)),t+ih-((p.v-min)/span)*ih]);
+  const line=xy.map(p=>p.map(Math.round).join(',')).join(' ');
+  const area=`${l},${t+ih} ${line} ${l+iw},${t+ih}`;
+  const last=xy[xy.length-1];
+  const lbl=s=>{const[y,m,d]=s.split('-');return d+'.'+m+'.'};
+  const iMin=v.indexOf(min),iMax=v.indexOf(max);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Preisverlauf pro Person">
+   <polygon points="${area}" fill="var(--gold)" opacity=".16"/>
+   <polyline fill="none" stroke="var(--sea)" stroke-width="2.5" stroke-linejoin="round" points="${line}"/>
+   <circle cx="${xy[iMin][0]}" cy="${xy[iMin][1]}" r="3.5" fill="var(--good)"/>
+   <circle cx="${xy[iMax][0]}" cy="${xy[iMax][1]}" r="3.5" fill="var(--bad)"/>
+   <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--gold)" stroke="var(--card)" stroke-width="2"/>
+   <text x="${l}" y="${H-6}">${lbl(pts[0].d)}</text>
+   <text x="${W-r}" y="${H-6}" text-anchor="end">${lbl(pts[pts.length-1].d)}</text>
+  </svg>
+  <div class="legend"><span><span class="good">●</span> Tiefstwert ${eur(min)}</span><span><span class="bad">●</span> Höchstwert ${eur(max)}</span></div>`;
 }
 
 async function load(){
@@ -53,29 +127,81 @@ async function load(){
     fetch('history.json?'+Date.now()).then(r=>r.json()).catch(()=>[])
   ]);
   if(d.status!=='ok'||!d.best){
-    $.innerHTML=`<h1>Frankfurt – Bangkok · Condor</h1><div class="card"><b>${esc(d.status==='ok'?'keine Treffer':d.status)}</b><p class="mute">Heute wurde kein passender Direktflug gefunden. Beim ersten Start: Workflow in GitHub einmal manuell ausführen.</p></div>`;return;
+    $.innerHTML=`<div class="top"><b>Bangkok-Flug</b></div>
+    <div class="card empty"><div class="code">FRA – BKK</div>
+    <p><b>${d.status==='keine Treffer'?'Heute kein passender Flug gefunden':'Noch keine Daten'}</b></p>
+    <p class="mute">${d.status==='keine Treffer'?'Condor hat für diese Daten aktuell keinen Direktflug mit Abflug am Abend angeboten. Morgen wird erneut gesucht.':'Starte in GitHub unter Actions den Check einmal von Hand. Danach erscheint hier der erste Preis.'}</p></div>`;
+    return;
   }
-  const n=d.persons||4;
-  const b=d.best,shown=b.bag_known?b.total_with_bags:b.price;
-  const bag=b.bag_known
-    ?`<span class="tag good">Aufgabegepäck eingerechnet</span>`
-    :`<span class="tag warn">Gepäckpreis unbekannt – bitte prüfen</span>`;
+  const n=d.persons||4,b=d.best;
+  const total=b.bag_known?b.total_with_bags:b.price;
+  const pp=total/n;
+  const o=b.outbound,r=b.return,od=P(o.dep),oa=P(o.arr),rd=P(r.dep),ra=P(r.arr);
+
+  const days=Math.ceil((od.date-new Date().setHours(0,0,0,0))/864e5);
+  const countdown=days>0?`Noch <strong>${days}</strong> Tage bis zum Abflug`:'';
+
+  const vals=h.map(x=>(x.total??x.price)/n).filter(x=>x>0);
+  let trend='',best='';
+  if(vals.length>=2){
+    const diff=Math.round(vals[vals.length-1]-vals[vals.length-2]);
+    if(diff>0)trend=`<span class="chip bad">${eur(diff)} teurer als zuletzt</span>`;
+    else if(diff<0)trend=`<span class="chip good">${eur(-diff)} günstiger als zuletzt</span>`;
+    else trend='<span class="chip mute">unverändert zum letzten Check</span>';
+    if(vals[vals.length-1]<=Math.min(...vals))best='<span class="chip good">Bester Preis bisher</span>';
+  }
+  const bag=b.bag_known?'<span class="chip good">Aufgabegepäck eingerechnet</span>'
+    :'<span class="chip warn">Gepäckpreis unbekannt, bitte prüfen</span>';
   const up=new Date(d.updated).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'});
+
   $.innerHTML=`
-  <h1>Frankfurt – Bangkok · Condor · Direkt</h1>
-  <div class="price">${eur(shown/n)} <small>pro Person</small></div>
-  <p class="sub">Gesamt ${eur(shown)} für ${n} Personen, hin und zurück<br>${bag}<br>Stand ${esc(up)}</p>
-  <div class="card">
-    ${legHtml('Hin',b.outbound)}${legHtml('Zurück',b.return)}
-    <div class="row"><span>Flugpreis pro Person</span><b>${eur(b.price/n)}</b></div>
-    <div class="row"><span>Buchbar bei</span><b>${esc(b.book_with||'–')}</b></div>
-  </div>
-  <div class="card"><b>Gepäck laut Anbieter</b><br>${b.baggage_lines.length?b.baggage_lines.map(esc).join('<br>'):'<span class="mute">keine Angaben</span>'}
-    ${b.bag_known?`<p class="mute">Rechnung: ${eur(b.fee_per_person)} × 2 Strecken = ${eur(b.fee_per_person*2)} Gepäck pro Person. Bitte vor der Buchung beim Anbieter gegenprüfen.</p>`:''}
-  </div>
-  <h2>Preisverlauf</h2><div class="card">${spark(h,n)}</div>
-  ${d.others?.length?`<h2>Weitere Angebote (pro Person)</h2><div class="card">${d.others.map(o=>`<div class="row"><span>${esc(o.book_with||'–')}</span><b>${eur((o.bag_known?o.total_with_bags:o.price)/n)}</b></div>`).join('')}</div>`:''}
-  ${d.google_flights_url?`<p><a href="${esc(d.google_flights_url)}" rel="noopener">Suche bei Google Flights öffnen</a></p>`:''}`;
+  <div class="top"><b>Bangkok-Flug</b><span class="count">${countdown}</span></div>
+
+  <section class="pass">
+    <div class="head"><span>Condor Direktflug</span><span>${n} Personen, hin und zurück</span></div>
+    <div class="route">
+      <div><div class="code">${esc(o.from)}</div><div class="city">Frankfurt</div></div>
+      <div class="mid"><div class="line">${PLANE}</div>${dur(o.duration_min)}</div>
+      <div style="text-align:right"><div class="code">${esc(o.to)}</div><div class="city">Bangkok</div></div>
+    </div>
+    <div class="times">
+      <div><b>${od.t}</b>${shortDay(od)}</div>
+      <div><b>${oa.t}${plus(od,oa)}</b>${shortDay(oa)}</div>
+    </div>
+    <div class="tear"></div>
+    <div class="stub">
+      <div><div class="pp">${eur(pp)}</div><div class="pp-l">pro Person</div></div>
+      <div class="tot"><b>${eur(total)}</b><div class="pp-l">gesamt für ${n}</div></div>
+    </div>
+    <div class="chips">${bag}${best}${trend}</div>
+  </section>
+
+  <section class="card">
+    <h2>Flugdetails</h2>
+    <div class="seg"><div class="k">Hinflug<small>${esc(o.flight)}</small></div>
+      <div class="v"><b>${od.t} bis ${oa.t}${plus(od,oa)}</b><small>${dayFmt(od)}, ${esc(o.from)} nach ${esc(o.to)}</small></div></div>
+    <div class="seg"><div class="k">Rückflug<small>${esc(r.flight)}</small></div>
+      <div class="v"><b>${rd.t} bis ${ra.t}${plus(rd,ra)}</b><small>${dayFmt(rd)}, ${esc(r.from)} nach ${esc(r.to)}, ${dur(r.duration_min)}</small></div></div>
+    <div class="kv"><span>Flugpreis pro Person</span><b>${eur(b.price/n)}</b></div>
+    <div class="kv"><span>Buchbar bei</span><b>${esc(b.book_with||'–')}</b></div>
+  </section>
+
+  <section class="card">
+    <h2>Gepäck</h2>
+    <div class="bag">${b.baggage_lines.length?b.baggage_lines.map(x=>`<p>${esc(x)}</p>`).join(''):'<p class="mute">Der Anbieter nennt keine Gepäckdaten.</p>'}</div>
+    ${b.bag_known?`<p class="mute" style="margin:.7rem 0 0;font-size:.9rem">Aufgabegepäck: ${eur(b.fee_per_person)} pro Strecke und Person, also ${eur(b.fee_per_person*2)} pro Person für Hin- und Rückflug. Bitte vor der Buchung bei Condor gegenprüfen.</p>`:''}
+  </section>
+
+  <section class="card">
+    <h2>Preisverlauf pro Person</h2>
+    ${chart(h,n)}
+  </section>
+
+  ${d.others?.length?`<section class="card"><h2>Weitere Angebote</h2>
+    ${d.others.map(x=>`<div class="kv"><span>${esc(x.book_with||'–')}</span><b>${eur((x.bag_known?x.total_with_bags:x.price)/n)} pro Person</b></div>`).join('')}</section>`:''}
+
+  ${d.google_flights_url?`<a class="btn" href="${esc(d.google_flights_url)}" rel="noopener">Suche bei Google Flights öffnen</a>`:''}
+  <p class="foot">Zuletzt geprüft am ${esc(up)}</p>`;
 }
 load().catch(e=>{$.innerHTML='<div class="card"><b>Daten konnten nicht geladen werden.</b><p class="mute">'+esc(e.message)+'</p></div>'});
 </script>
