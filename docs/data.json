@@ -1,6 +1,6 @@
 {
- "date": "2026-12-13",
- "updated": "2026-12-13T23:02+00:00",
+ "date": "2026-12-14",
+ "updated": "2026-12-14T01:32+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -20,7 +20,7 @@
    "arr": "2027-09-05 18:40",
    "duration_min": 730
   },
-  "book_with": "Gotogate",
+  "book_with": "Flightnetwork",
   "price": 3980,
   "baggage_lines": [],
   "fee_per_person": null,
@@ -45,7 +45,7 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Flightnetwork",
+   "book_with": "Gotogate",
    "price": 3980,
    "baggage_lines": [],
    "fee_per_person": null,
