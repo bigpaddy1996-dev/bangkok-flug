@@ -1,6 +1,6 @@
 {
- "date": "2026-12-14",
- "updated": "2026-12-14T01:32+00:00",
+ "date": "2026-12-15",
+ "updated": "2026-12-15T03:37+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -20,14 +20,38 @@
    "arr": "2027-09-05 18:40",
    "duration_min": 730
   },
-  "book_with": "Flightnetwork",
-  "price": 3980,
+  "book_with": "Kiwi.com",
+  "price": 3940,
   "baggage_lines": [],
   "fee_per_person": null,
   "total_with_bags": null,
   "bag_known": false
  },
  "others": [
+  {
+   "outbound": {
+    "flight": "DE 2574",
+    "from": "FRA",
+    "to": "BKK",
+    "dep": "2027-08-21 22:00",
+    "arr": "2027-08-22 14:15",
+    "duration_min": 675
+   },
+   "return": {
+    "flight": "DE 2575",
+    "from": "BKK",
+    "to": "FRA",
+    "dep": "2027-09-05 11:30",
+    "arr": "2027-09-05 18:40",
+    "duration_min": 730
+   },
+   "book_with": "Mytrip",
+   "price": 3980,
+   "baggage_lines": [],
+   "fee_per_person": null,
+   "total_with_bags": null,
+   "bag_known": false
+  },
   {
    "outbound": {
     "flight": "DE 2574",
@@ -69,8 +93,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Condor",
-   "price": 4000,
+   "book_with": "Flightnetwork",
+   "price": 3980,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
