@@ -1,6 +1,6 @@
 {
- "date": "2026-12-18",
- "updated": "2026-12-18T08:48+00:00",
+ "date": "2026-12-19",
+ "updated": "2026-12-19T10:30+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -20,12 +20,14 @@
    "arr": "2027-09-05 18:40",
    "duration_min": 730
   },
-  "book_with": "Gotogate",
-  "price": 3980,
-  "baggage_lines": [],
-  "fee_per_person": null,
-  "total_with_bags": null,
-  "bag_known": false
+  "book_with": "kiss&fly",
+  "price": 4310,
+  "baggage_lines": [
+   "1st checked bag free"
+  ],
+  "fee_per_person": 0.0,
+  "total_with_bags": 4310.0,
+  "bag_known": true
  },
  "others": [
   {
@@ -45,8 +47,35 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Flightnetwork",
-   "price": 3980,
+   "book_with": "Turna.com",
+   "price": 4316,
+   "baggage_lines": [
+    "1 free carry-on",
+    "1st checked bag free"
+   ],
+   "fee_per_person": 0.0,
+   "total_with_bags": 4316.0,
+   "bag_known": true
+  },
+  {
+   "outbound": {
+    "flight": "DE 2574",
+    "from": "FRA",
+    "to": "BKK",
+    "dep": "2027-08-21 22:00",
+    "arr": "2027-08-22 14:15",
+    "duration_min": 675
+   },
+   "return": {
+    "flight": "DE 2575",
+    "from": "BKK",
+    "to": "FRA",
+    "dep": "2027-09-05 11:30",
+    "arr": "2027-09-05 18:40",
+    "duration_min": 730
+   },
+   "book_with": "lastminute.com",
+   "price": 3700,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
@@ -69,32 +98,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Mytrip",
-   "price": 3980,
-   "baggage_lines": [],
-   "fee_per_person": null,
-   "total_with_bags": null,
-   "bag_known": false
-  },
-  {
-   "outbound": {
-    "flight": "DE 2574",
-    "from": "FRA",
-    "to": "BKK",
-    "dep": "2027-08-21 22:00",
-    "arr": "2027-08-22 14:15",
-    "duration_min": 675
-   },
-   "return": {
-    "flight": "DE 2575",
-    "from": "BKK",
-    "to": "FRA",
-    "dep": "2027-09-05 11:30",
-    "arr": "2027-09-05 18:40",
-    "duration_min": 730
-   },
-   "book_with": "Condor",
-   "price": 4000,
+   "book_with": "Gotogate",
+   "price": 3728,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
