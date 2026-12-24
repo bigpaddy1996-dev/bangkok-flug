@@ -1,6 +1,6 @@
 {
- "date": "2026-12-23",
- "updated": "2026-12-23T18:47+00:00",
+ "date": "2026-12-24",
+ "updated": "2026-12-24T20:37+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -20,14 +20,41 @@
    "arr": "2027-09-05 18:40",
    "duration_min": 730
   },
-  "book_with": "Gotogate",
-  "price": 3980,
-  "baggage_lines": [],
-  "fee_per_person": null,
-  "total_with_bags": null,
-  "bag_known": false
+  "book_with": "Turna.com",
+  "price": 4333,
+  "baggage_lines": [
+   "1 free carry-on",
+   "1st checked bag free"
+  ],
+  "fee_per_person": 0.0,
+  "total_with_bags": 4333.0,
+  "bag_known": true
  },
  "others": [
+  {
+   "outbound": {
+    "flight": "DE 2574",
+    "from": "FRA",
+    "to": "BKK",
+    "dep": "2027-08-21 22:00",
+    "arr": "2027-08-22 14:15",
+    "duration_min": 675
+   },
+   "return": {
+    "flight": "DE 2575",
+    "from": "BKK",
+    "to": "FRA",
+    "dep": "2027-09-05 11:30",
+    "arr": "2027-09-05 18:40",
+    "duration_min": 730
+   },
+   "book_with": "Gotogate",
+   "price": 3980,
+   "baggage_lines": [],
+   "fee_per_person": null,
+   "total_with_bags": null,
+   "bag_known": false
+  },
   {
    "outbound": {
     "flight": "DE 2574",
@@ -71,30 +98,6 @@
    },
    "book_with": "Flightnetwork",
    "price": 3980,
-   "baggage_lines": [],
-   "fee_per_person": null,
-   "total_with_bags": null,
-   "bag_known": false
-  },
-  {
-   "outbound": {
-    "flight": "DE 2574",
-    "from": "FRA",
-    "to": "BKK",
-    "dep": "2027-08-21 22:00",
-    "arr": "2027-08-22 14:15",
-    "duration_min": 675
-   },
-   "return": {
-    "flight": "DE 2575",
-    "from": "BKK",
-    "to": "FRA",
-    "dep": "2027-09-05 11:30",
-    "arr": "2027-09-05 18:40",
-    "duration_min": 730
-   },
-   "book_with": "Condor",
-   "price": 4000,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
