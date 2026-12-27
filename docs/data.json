@@ -1,6 +1,6 @@
 {
- "date": "2026-12-26",
- "updated": "2026-12-26T00:53+00:00",
+ "date": "2026-12-27",
+ "updated": "2026-12-27T02:45+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -20,13 +20,14 @@
    "arr": "2027-09-05 18:40",
    "duration_min": 730
   },
-  "book_with": "kiss&fly",
-  "price": 4146,
+  "book_with": "Trip.com",
+  "price": 4104,
   "baggage_lines": [
+   "1 free carry-on",
    "1st checked bag free"
   ],
   "fee_per_person": 0.0,
-  "total_with_bags": 4146.0,
+  "total_with_bags": 4104.0,
   "bag_known": true
  },
  "others": [
@@ -74,8 +75,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "lastminute.com",
-   "price": 3700,
+   "book_with": "Kiwi.com",
+   "price": 3940,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
@@ -98,8 +99,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Gotogate",
-   "price": 3760,
+   "book_with": "Condor",
+   "price": 4000,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
