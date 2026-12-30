@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "updated": "2026-12-29T07:14+00:00",
+ "date": "2026-12-30",
+ "updated": "2026-12-30T08:52+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -21,13 +21,13 @@
    "duration_min": 730
   },
   "book_with": "Turna.com",
-  "price": 4330,
+  "price": 4331,
   "baggage_lines": [
    "1 free carry-on",
    "1st checked bag free"
   ],
   "fee_per_person": 0.0,
-  "total_with_bags": 4330.0,
+  "total_with_bags": 4331.0,
   "bag_known": true
  },
  "others": [
@@ -72,8 +72,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Gotogate",
-   "price": 3732,
+   "book_with": "Flugladen",
+   "price": 3792,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
@@ -96,8 +96,8 @@
     "arr": "2027-09-05 18:40",
     "duration_min": 730
    },
-   "book_with": "Mytrip",
-   "price": 3733,
+   "book_with": "CheapTickets.de",
+   "price": 3792,
    "baggage_lines": [],
    "fee_per_person": null,
    "total_with_bags": null,
