@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31",
- "updated": "2026-12-31T10:47+00:00",
+ "date": "2027-01-01",
+ "updated": "2027-01-01T02:50+00:00",
  "persons": 4,
  "status": "ok",
  "best": {
@@ -21,13 +21,13 @@
    "duration_min": 730
   },
   "book_with": "Turna.com",
-  "price": 4351,
+  "price": 4318,
   "baggage_lines": [
    "1 free carry-on",
    "1st checked bag free"
   ],
   "fee_per_person": 0.0,
-  "total_with_bags": 4351.0,
+  "total_with_bags": 4318.0,
   "bag_known": true
  },
  "others": [
